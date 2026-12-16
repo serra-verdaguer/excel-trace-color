@@ -20,7 +20,7 @@ Trace **precedents and dependents** in very large workbooks, and **color-code a 
 1. Quit Excel (⌘Q).
 2. Open **Terminal**, paste this line and press Enter. It downloads `manifest.xml` straight into Excel's add-in folder:
    ```bash
-   mkdir -p ~/Library/Containers/com.microsoft.Excel/Data/Documents/wef && curl -fsSL https://raw.githubusercontent.com/serra-verdaguer/excel-trace-color/main/manifest.xml -o ~/Library/Containers/com.microsoft.Excel/Data/Documents/wef/excel-trace-color.xml && echo "Installed. Open Excel."
+   mkdir -p ~/Library/Containers/com.microsoft.Excel/Data/Documents/wef && rm -f ~/Library/Containers/com.microsoft.Excel/Data/Documents/wef/manifest.xml && curl -fsSL https://raw.githubusercontent.com/serra-verdaguer/excel-trace-color/main/manifest.xml -o ~/Library/Containers/com.microsoft.Excel/Data/Documents/wef/excel-trace-color.xml && echo "Installed. Open Excel."
    ```
 3. Open Excel → **Home → Add-ins** → click **Trace & Color** (first time only).
 
