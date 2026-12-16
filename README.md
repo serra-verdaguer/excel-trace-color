@@ -15,18 +15,28 @@ Trace **precedents and dependents** in very large workbooks, and **color-code a 
 
 ---
 
-## Install on Mac: one line
+## Install: one line, Mac or Windows
 
-1. Quit Excel (⌘Q).
-2. Open **Terminal**, paste this line and press Enter. It downloads `manifest.xml` straight into Excel's add-in folder:
-   ```bash
-   mkdir -p ~/Library/Containers/com.microsoft.Excel/Data/Documents/wef && rm -f ~/Library/Containers/com.microsoft.Excel/Data/Documents/wef/manifest.xml && curl -fsSL https://raw.githubusercontent.com/serra-verdaguer/excel-trace-color/main/manifest.xml -o ~/Library/Containers/com.microsoft.Excel/Data/Documents/wef/excel-trace-color.xml && echo "Installed. Open Excel."
-   ```
-3. Open Excel → **Home → Add-ins** → click **Trace & Color** (first time only).
-
+Quit Excel first, paste the line for your computer, press Enter, then open Excel → **Home → Add-ins** → click **Trace & Color** (first time only).
 Run the same line again whenever new buttons are added. It replaces the old copy.
 
-## Install (nothing to run, IT-compliant)
+### Mac
+Open **Terminal** (⌘Space, type *Terminal*) and paste:
+```bash
+mkdir -p ~/Library/Containers/com.microsoft.Excel/Data/Documents/wef && rm -f ~/Library/Containers/com.microsoft.Excel/Data/Documents/wef/manifest.xml && curl -fsSL https://raw.githubusercontent.com/serra-verdaguer/excel-trace-color/main/manifest.xml -o ~/Library/Containers/com.microsoft.Excel/Data/Documents/wef/excel-trace-color.xml && echo "Installed. Open Excel."
+```
+
+### Windows
+Open **PowerShell** (Start menu, type *PowerShell*; no admin needed) and paste:
+```powershell
+$d="$env:LOCALAPPDATA\TraceColor"; $k="HKCU:\Software\Microsoft\Office\16.0\WEF\Developer"; New-Item -ItemType Directory -Force $d | Out-Null; Invoke-WebRequest -UseBasicParsing https://raw.githubusercontent.com/serra-verdaguer/excel-trace-color/main/manifest.xml -OutFile "$d\manifest.xml"; if (!(Test-Path $k)) { New-Item $k -Force | Out-Null }; Set-ItemProperty $k -Name "226f2a76-31d8-4adc-95c6-053ff2729ee0" -Value "$d\manifest.xml"; "Installed. Open Excel."
+```
+In Excel it's listed under **Home → Add-ins → More Add-ins → My Add-ins → Developer Add-ins**. If Windows makes you re-add it after every restart, use the shared-folder route below, which stays permanently.
+
+**Remove it:** on Mac, delete `excel-trace-color.xml` from the `wef` folder above. On Windows, run
+`Remove-ItemProperty "HKCU:\Software\Microsoft\Office\16.0\WEF\Developer" -Name "226f2a76-31d8-4adc-95c6-053ff2729ee0"`.
+
+## Other ways to install (company laptops, nothing to run)
 
 The add-in is a single settings file, [`manifest.xml`](https://github.com/serra-verdaguer/excel-trace-color/blob/main/manifest.xml). There's no program, macro or script to execute. Pick one route:
 
