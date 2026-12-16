@@ -15,6 +15,17 @@ Trace **precedents and dependents** in very large workbooks, and **color-code a 
 
 ---
 
+## Install on Mac: one line
+
+1. Quit Excel (⌘Q).
+2. Open **Terminal**, paste this line and press Enter. It downloads `manifest.xml` straight into Excel's add-in folder:
+   ```bash
+   mkdir -p ~/Library/Containers/com.microsoft.Excel/Data/Documents/wef && curl -fsSL https://raw.githubusercontent.com/serra-verdaguer/excel-trace-color/main/manifest.xml -o ~/Library/Containers/com.microsoft.Excel/Data/Documents/wef/excel-trace-color.xml && echo "Installed. Open Excel."
+   ```
+3. Open Excel → **Home → Add-ins** → click **Trace & Color** (first time only).
+
+Run the same line again whenever new buttons are added. It replaces the old copy.
+
 ## Install (nothing to run, IT-compliant)
 
 The add-in is a single settings file, [`manifest.xml`](https://github.com/serra-verdaguer/excel-trace-color/blob/main/manifest.xml). There's no program, macro or script to execute. Pick one route:
